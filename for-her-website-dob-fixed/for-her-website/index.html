@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0710">
+  <meta name="color-scheme" content="dark">
+
+  <title>NIKITA ❤️</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ================= DOB LOCK ================= -->
+  <!-- Must stay the first thing in <body> so it is what
+       every fresh page load shows before anything else. -->
+
+  <div class="dob-lock" id="dobLock" role="dialog" aria-modal="true" aria-labelledby="dobHeading">
+
+    <div class="card dob-card" id="dobCard">
+
+      <span class="eyebrow" id="dobHeading">
+        Your birthdate 💗
+      </span>
+
+      <p class="dob-sub">
+        Enter your birthdate to unlock this.
+      </p>
+
+      <label class="dob-field-label" for="dobInput">
+        Your birthdate
+      </label>
+
+      <input
+        type="date"
+        id="dobInput"
+        class="dob-input"
+        inputmode="numeric"
+        autocomplete="off"
+        aria-describedby="dobError"
+        required>
+
+      <button
+        type="button"
+        class="primary dob-unlock"
+        id="dobUnlockBtn">
+        Unlock ❤️
+      </button>
+
+      <p class="dob-error" id="dobError" aria-live="polite"></p>
+
+    </div>
+
+  </div>
+
+  <div class="ambient"></div>
+
+  <div id="hearts" aria-hidden="true"></div>
+  <div id="sparkles" aria-hidden="true"></div>
+
+  <!-- ================= ENVELOPE INTRO ================= -->
+  <!-- Starts hidden (dob-pending) — only revealed by script.js
+       once the correct birthdate has been entered. -->
+
+  <div class="envelope-intro dob-pending fade-in" id="envelopeIntro">
+
+    <div class="envelope-intro-content">
+
+      <span class="envelope-eyebrow">
+        A little something for you ❤️
+      </span>
+
+      <button
+        class="envelope"
+        id="envelopeBtn"
+        type="button"
+        aria-label="Open the envelope">
+
+        <span class="envelope-back"></span>
+
+        <span class="envelope-heart">♥</span>
+
+        <span class="envelope-flap"></span>
+
+        <span class="envelope-front-left"></span>
+        <span class="envelope-front-right"></span>
+
+      </button>
+
+      <span class="envelope-hint">
+        Tap the envelope to open
+      </span>
+
+    </div>
+
+  </div>
+
+  <main id="siteMain" aria-hidden="true">
+
+    <!-- ================= HOME ================= -->
+
+    <section class="hero screen active" id="home">
+
+      <div class="hero-content">
+
+        <span class="eyebrow reveal-item" style="--d:.05s">
+          A little something I made for you
+        </span>
+
+        <h1 class="reveal-item" style="--d:.35s">
+          Hey, <span class="accent">NIKITA.</span>
+        </h1>
+
+        <p class="lead reveal-item" style="--d:.7s">
+          Before you decide anything, just give me a few minutes.
+        </p>
+
+        <button class="primary reveal-fade" style="--d:1s" data-next="story">
+          Open this ❤️
+        </button>
+
+        <p class="tiny reveal-item" style="--d:1.25s">
+          No pressure. Just read it till the end.
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- ================= STORY ================= -->
+
+    <section class="screen" id="story">
+
+      <div class="card">
+
+        <span class="eyebrow reveal-item" style="--d:.1s">
+          I know...
+        </span>
+
+        <h2 class="reveal-item" style="--d:.65s">
+          Some things are easier to say here.
+        </h2>
+
+        <p class="reveal-item" style="--d:1.2s">
+          I know things between us haven't been perfect.
+          I know I made mistakes, and I know a simple
+          “sorry” can't magically erase them.
+        </p>
+
+        <p class="reveal-item" style="--d:1.75s">
+          I didn't make this website to pressure you into anything.
+          I just wanted one place where I could say everything properly,
+          without interrupting you or expecting an instant answer.
+        </p>
+
+        <button class="ghost reveal-fade" style="--d:2.3s" data-next="memories">
+          Keep going →
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- ================= MEMORIES ================= -->
+
+    <section class="screen memories-screen" id="memories">
+
+      <div class="memories-wrapper">
+
+        <div class="section-head reveal-item" style="--d:.1s">
+
+          <span class="eyebrow">
+            Our little memories
+          </span>
+
+          <h2>
+            I am really missing
+            <span class="accent">you Nikita.</span>
+          </h2>
+
+          <p>
+            Just one little memory of you ❤️
+          </p>
+
+        </div>
+
+
+        <!-- ===== ONLY ONE PHOTO ===== -->
+
+        <div class="single-memory">
+
+          <figure class="memory reveal-photo" style="--d:.6s">
+
+            <img
+              src="images/photo1.jpg"
+              alt="Our memory"
+              onerror="this.style.display='none'; this.parentElement.classList.add('placeholder')"
+            >
+
+            <div class="photo-heart">
+              ♥
+            </div>
+
+            <figcaption class="reveal-item" style="--d:1.35s">
+
+              <strong>
+                My Nuku. ❤️
+              </strong>
+
+              <span>
+                One photo, a thousand memories.
+              </span>
+
+            </figcaption>
+
+          </figure>
+
+        </div>
+
+
+        <!-- PHOTO LABEL -->
+
+        <div class="photo-hint">
+          ❤️ One little memory ❤️
+        </div>
+
+
+        <!-- NEXT BUTTON -->
+
+        <button class="ghost next-button reveal-fade" style="--d:1.55s" data-next="sorry">
+          One more thing →
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- ================= SORRY ================= -->
+
+    <section class="screen" id="sorry">
+
+      <div class="card letter-card">
+
+        <span class="eyebrow reveal-item" style="--d:.1s">
+          What I really wanted to say
+        </span>
+
+        <h2 class="reveal-item" style="--d:.6s">
+          I'm sorry.
+        </h2>
+
+        <p class="reveal-item" style="--d:1.1s">
+          I'm sorry for the things I did wrong, for the moments
+          when I didn't understand you enough, and for the times
+          I made things harder than they needed to be.
+        </p>
+
+        <p class="reveal-item" style="--d:1.6s">
+          I can't change what already happened. But I can be honest
+          about it, learn from it, and become better because of it.
+        </p>
+
+        <p class="reveal-item" style="--d:2.1s">
+          I still care about you. A lot. And if there is ever a chance
+          for us to talk again, I would want to do it differently this
+          time — with more patience, more understanding, and more effort.
+        </p>
+
+        <p class="signature reveal-item" style="--d:2.6s">
+          — From someone who still cares MB ❤️
+        </p>
+
+        <button class="primary reveal-fade" style="--d:3.1s" data-next="qa">
+          There's one thing I want to ask...
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- ================= QUICK Q&A ================= -->
+
+    <section class="screen qa-screen" id="qa">
+
+      <div class="card qa-card">
+
+        <span class="eyebrow">
+          Just a few small questions
+        </span>
+
+        <h2>
+          Whenever you're ready
+        </h2>
+
+        <p>
+          Answer only what feels true. There's no wrong answer here.
+        </p>
+
+        <div class="qa-progress" aria-hidden="true">
+          <span class="qa-progress-fill" id="qaProgressFill"></span>
+        </div>
+
+        <div class="qa-step-label" id="qaStepLabel">
+          Question 1 of 4
+        </div>
+
+        <div class="qa-stage">
+
+          <div class="qa-questions">
+
+            <div
+              class="qa-question active"
+              data-step="1"
+              data-qnum="1"
+              data-question="Kya tum mujhse gussa ho?">
+
+              <h3 class="qa-question-text">Kya tum mujhse gussa ho?</h3>
+
+              <div class="qa-answers choices">
+                <button class="soft qa-answer" type="button" data-answer="Haan ❤️">Haan ❤️</button>
+                <button class="soft qa-answer" type="button" data-answer="Thodi si 🤍">Thodi si 🤍</button>
+                <button class="soft qa-answer" type="button" data-answer="Nahi 🙂">Nahi 🙂</button>
+              </div>
+
+            </div>
+
+            <div
+              class="qa-question"
+              data-step="2"
+              data-qnum="2"
+              data-question="Kya tum meri baat ek baar sunna chahti ho?">
+
+              <h3 class="qa-question-text">Kya tum meri baat ek baar sunna chahti ho?</h3>
+
+              <div class="qa-answers choices">
+                <button class="soft qa-answer" type="button" data-answer="Haan ❤️">Haan ❤️</button>
+                <button class="soft qa-answer" type="button" data-answer="Shayad 🤍">Shayad 🤍</button>
+                <button class="soft qa-answer" type="button" data-answer="Abhi nahi">Abhi nahi</button>
+              </div>
+
+            </div>
+
+            <div
+              class="qa-question"
+              data-step="3"
+              data-qnum="3"
+              data-question="Kya tum mujhe maaf kar sakti ho?">
+
+              <h3 class="qa-question-text">Kya tum mujhe maaf kar sakti ho?</h3>
+
+              <div class="qa-answers choices">
+                <button class="soft qa-answer" type="button" data-answer="Haan ❤️">Haan ❤️</button>
+                <button class="soft qa-answer" type="button" data-answer="Time chahiye 🤍">Time chahiye 🤍</button>
+                <button class="soft qa-answer" type="button" data-answer="Nahi">Nahi</button>
+              </div>
+
+            </div>
+
+            <div
+              class="qa-question"
+              data-step="4"
+              data-qnum="4"
+              data-question="Kya hum ek baar normally baat kar sakte hain?">
+
+              <h3 class="qa-question-text">Kya hum ek baar normally baat kar sakte hain?</h3>
+
+              <div class="qa-answers choices">
+                <button class="soft qa-answer" type="button" data-answer="Haan ❤️">Haan ❤️</button>
+                <button class="soft qa-answer" type="button" data-answer="Baad mein 🤍">Baad mein 🤍</button>
+                <button class="soft qa-answer" type="button" data-answer="Nahi">Nahi</button>
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="qa-received" id="qaReceived" aria-live="polite">
+            <span class="qa-received-heart">❤</span>
+            <span class="qa-received-text">Answer received ❤️</span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ================= QUESTION ================= -->
+
+    <section class="screen question-screen" id="question">
+
+      <div class="card center">
+
+        <span class="eyebrow reveal-item" style="--d:.1s">
+          No pressure
+        </span>
+
+        <h2 class="reveal-item" style="--d:.6s">
+          Can we talk once?
+        </h2>
+
+        <p class="reveal-item" style="--d:1.1s">
+          Not necessarily to fix everything today.
+          Just one honest conversation, whenever you're comfortable.
+        </p>
+
+        <div class="choices">
+
+          <button class="primary choice reveal-fade" style="--d:1.6s" id="yesBtn">
+            Yes, let's talk ❤️
+          </button>
+
+          <button class="soft choice reveal-fade" style="--d:1.85s" id="timeBtn">
+            I need some time 🤍
+          </button>
+
+        </div>
+
+        <div
+          class="response"
+          id="response"
+          aria-live="polite">
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ================= FINAL ================= -->
+
+    <section class="screen" id="final">
+
+      <div class="card center final-card">
+
+        <div class="big-heart reveal-fade" style="--d:.1s">
+          ♥
+        </div>
+
+        <span class="eyebrow reveal-item" style="--d:.5s">
+          That's all.
+        </span>
+
+        <h2 class="reveal-item" style="--d:.9s">
+          Thank you, NIKITA.
+        </h2>
+
+        <p class="reveal-item" style="--d:1.35s">
+          Whatever you choose, I respect it.
+          I just wanted you to know that what we had
+          mattered to me, and so do you.
+        </p>
+
+        <p class="final-line reveal-item" style="--d:1.8s">
+          Take care of yourself. Always.
+        </p>
+
+        <button class="ghost reveal-fade" style="--d:2.2s" id="restart">
+          Read it again ↻
+        </button>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- ================= PROGRESS ================= -->
+
+  <nav class="progress" aria-label="Page navigation">
+
+    <button
+      class="dot active"
+      data-next="home"
+      aria-label="Home">
+    </button>
+
+    <button
+      class="dot"
+      data-next="story"
+      aria-label="Story">
+    </button>
+
+    <button
+      class="dot"
+      data-next="memories"
+      aria-label="Memories">
+    </button>
+
+    <button
+      class="dot"
+      data-next="sorry"
+      aria-label="Apology">
+    </button>
+
+    <button
+      class="dot"
+      data-next="qa"
+      aria-label="Quick questions">
+    </button>
+
+    <button
+      class="dot"
+      data-next="question"
+      aria-label="Question">
+    </button>
+
+    <button
+      class="dot"
+      data-next="final"
+      aria-label="Final">
+    </button>
+
+  </nav>
+
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>
